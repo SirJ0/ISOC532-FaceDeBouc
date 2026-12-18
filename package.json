@@ -1,0 +1,24 @@
+{
+  "name": "face-de-bouc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu web court sur l'enfermement algorithmique (projet ISOC531)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "verifier": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "build:unique": "tsc --noEmit && vite build --mode unique",
+    "preview": "vite preview",
+    "equilibrage": "node outils/simulation-equilibrage.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.1",
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

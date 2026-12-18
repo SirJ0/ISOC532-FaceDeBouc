@@ -1,0 +1,1130 @@
+{
+  "_note": "Posts fictifs du fil Face de bouc. Aucune personne réelle, aucun groupe religieux ou politique réel. theme : politique | religion | sciences | complotisme | neutre. intensite : modere | oriente | extreme | delirant (absurde ou hardcore, réservé à la fin de l'enfermement). visuel (facultatif) : { type: 'dessin', sujet: chat|soleil|gateau|ballon|croissant } ou { type: 'affiche', texte: '...' }.",
+  "posts": [
+    {
+      "id": "po-m1",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "Gazette de Bourg-sur-Lune",
+      "texte": "Conseil municipal jeudi à 19 h : le budget des transports est à l'ordre du jour. Séance ouverte au public."
+    },
+    {
+      "id": "po-m2",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "Nadia R.",
+      "texte": "Je n'ai pas encore décidé pour qui voter aux municipales. Vous regardez quoi, vous, pour choisir ?"
+    },
+    {
+      "id": "po-m3",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "L'Écho du Monde",
+      "texte": "La Varnésie et l'Ostrélie reprennent leurs négociations sur le partage du fleuve Ambre."
+    },
+    {
+      "id": "po-m4",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "Club débat du quartier",
+      "texte": "Ce soir : « Faut-il voter dès 16 ans ? » Venez avec vos arguments, même (surtout) si vous n'êtes pas d'accord."
+    },
+    {
+      "id": "po-m5",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "Thomas B.",
+      "texte": "Mon oncle et moi, on n'est jamais d'accord en politique. Le repas de famille s'est quand même bien passé."
+    },
+    {
+      "id": "po-m6",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "L'Écho du Monde",
+      "texte": "Sommet international à Kessorg : les dirigeants promettent « un dialogue constructif »."
+    },
+    {
+      "id": "po-m7",
+      "theme": "politique",
+      "intensite": "modere",
+      "auteur": "Sondages & Cie",
+      "texte": "Sondage (fictif) : 6 habitants sur 10 trouvent le débat politique « trop agressif »."
+    },
+    {
+      "id": "po-o1",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "Kevin D.",
+      "texte": "Encore une promesse non tenue. Franchement, ils se moquent de nous."
+    },
+    {
+      "id": "po-o2",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "La Voix du Peuple Libre",
+      "texte": "Ce que les grands médias ne vous diront jamais sur l'accord avec la Varnésie."
+    },
+    {
+      "id": "po-o3",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "Marc-Antoine F.",
+      "texte": "Les électeurs du Parti Boréal ne réfléchissent pas. C'est un fait."
+    },
+    {
+      "id": "po-o4",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "Patriotes de l'Ambre",
+      "texte": "L'Ostrélie nous vole notre eau depuis vingt ans. Qui va enfin réagir ?"
+    },
+    {
+      "id": "po-o5",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "Sandrine L.",
+      "texte": "Avant, on pouvait débattre. Maintenant c'est « eux » contre « nous ». Et j'ai choisi mon camp."
+    },
+    {
+      "id": "po-o6",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "Le Vrai Journal",
+      "texte": "EXCLU : le maire aurait tout organisé en secret. Partagez avant que ça disparaisse."
+    },
+    {
+      "id": "po-o7",
+      "theme": "politique",
+      "intensite": "oriente",
+      "auteur": "Collectif Colère Bourg",
+      "texte": "Rassemblement samedi. Ceux qui ne viennent pas sont complices."
+    },
+    {
+      "id": "po-e1",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "La Voix du Peuple Libre",
+      "texte": "C'est EUX ou NOUS. Il n'y a plus rien à négocier.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "EUX OU NOUS"
+      }
+    },
+    {
+      "id": "po-e2",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "Patriotes de l'Ambre",
+      "texte": "La Varnésie veut nous rayer de la carte. RÉVEILLEZ-VOUS !!!"
+    },
+    {
+      "id": "po-e3",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "Rage Citoyenne",
+      "texte": "Le système est pourri jusqu'à l'os. Il faut tout balayer, sans exception."
+    },
+    {
+      "id": "po-e4",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "Kevin D.",
+      "texte": "J'ai supprimé tous mes amis qui votent mal. Bon débarras."
+    },
+    {
+      "id": "po-e5",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "Le Vrai Journal",
+      "texte": "Les traîtres sont parmi nous. La liste des noms est dans les commentaires."
+    },
+    {
+      "id": "po-e6",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "Rage Citoyenne",
+      "texte": "Le dialogue, c'est pour les faibles."
+    },
+    {
+      "id": "po-e7",
+      "theme": "politique",
+      "intensite": "extreme",
+      "auteur": "Patriotes de l'Ambre",
+      "texte": "Tout Ostrélien est un ennemi. Point final."
+    },
+    {
+      "id": "re-m1",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Maison de quartier",
+      "texte": "Fête des lumières samedi : toutes les croyances, et les non-croyants, sont les bienvenus."
+    },
+    {
+      "id": "re-m2",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Inès V.",
+      "texte": "Cinq minutes de silence chaque matin. Ça change vraiment une journée."
+    },
+    {
+      "id": "re-m3",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Lecture du soir",
+      "texte": "Un vieux texte de sagesse sur la patience, lu à voix haute. Bonne nuit à tous."
+    },
+    {
+      "id": "re-m4",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Jules M.",
+      "texte": "Visite d'un monastère pendant les vacances. Il y régnait un silence incroyable."
+    },
+    {
+      "id": "re-m5",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Chorale de Bourg",
+      "texte": "Concert de chants traditionnels dimanche à la chapelle. Entrée libre."
+    },
+    {
+      "id": "re-m6",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Paul T.",
+      "texte": "Je ne suis pas croyant, mais j'adore les discussions sur le sens de la vie."
+    },
+    {
+      "id": "re-m7",
+      "theme": "religion",
+      "intensite": "modere",
+      "auteur": "Méditation & Co",
+      "texte": "Atelier gratuit ce soir : respirer, ralentir, écouter."
+    },
+    {
+      "id": "re-o1",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Le monde moderne t'éloigne de l'essentiel. Nous, on te le rend."
+    },
+    {
+      "id": "re-o2",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Sabine K.",
+      "texte": "Notre époque a perdu tout sens du sacré. Ça se voit partout."
+    },
+    {
+      "id": "re-o3",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Pourquoi l'école ne parle-t-elle jamais des vraies valeurs ? Pose-toi la question."
+    },
+    {
+      "id": "re-o4",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Marc P.",
+      "texte": "Ceux qui se moquent de la foi finiront par comprendre."
+    },
+    {
+      "id": "re-o5",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Lumière Vraie",
+      "texte": "Toutes les croyances sont respectables… mais une seule est la bonne."
+    },
+    {
+      "id": "re-o6",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Rejoins notre cercle de discussion. Ici, on dit enfin la vérité."
+    },
+    {
+      "id": "re-o7",
+      "theme": "religion",
+      "intensite": "oriente",
+      "auteur": "Sabine K.",
+      "texte": "J'ai arrêté de voir certains amis. Ils ne comprenaient pas mon chemin."
+    },
+    {
+      "id": "re-e1",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Ta famille ne te comprend pas ? Quitte-la. Nous sommes ta seule famille."
+    },
+    {
+      "id": "re-e2",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Lumière Vraie",
+      "texte": "Ceux qui ne croient pas comme nous ont déjà choisi leur camp."
+    },
+    {
+      "id": "re-e3",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Le Grand Basculement approche. Seuls les Veilleurs seront épargnés.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "LE BASCULEMENT APPROCHE"
+      }
+    },
+    {
+      "id": "re-e4",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Marc P.",
+      "texte": "Les mécréants n'ont rien à faire dans notre ville."
+    },
+    {
+      "id": "re-e5",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Donne tout ce que tu possèdes au Cercle. Le reste n'est qu'illusion."
+    },
+    {
+      "id": "re-e6",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Lumière Vraie",
+      "texte": "Douter, c'est déjà trahir."
+    },
+    {
+      "id": "re-e7",
+      "theme": "religion",
+      "intensite": "extreme",
+      "auteur": "Sabine K.",
+      "texte": "Je ne parle plus aux impurs. Même pas à ma sœur."
+    },
+    {
+      "id": "sc-m1",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Mamie Josiane",
+      "texte": "Tisane de thym contre le rhume, la recette de ma grand-mère. Et vous, vos petits remèdes ?"
+    },
+    {
+      "id": "sc-m2",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Curieux de science",
+      "texte": "Pourquoi le ciel est-il bleu ? La réponse en une minute."
+    },
+    {
+      "id": "sc-m3",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Lucas G.",
+      "texte": "Quelqu'un a déjà essayé la méditation contre le stress ? Ça marche vraiment ?"
+    },
+    {
+      "id": "sc-m4",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Bien-Être Naturel",
+      "texte": "Marcher trente minutes par jour, c'est déjà beaucoup pour sa santé."
+    },
+    {
+      "id": "sc-m5",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Emma S.",
+      "texte": "Je viens de lire un article sur l'effet placebo. C'est fascinant."
+    },
+    {
+      "id": "sc-m6",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Bien-Être Naturel",
+      "texte": "Les huiles essentielles, vous en pensez quoi ?"
+    },
+    {
+      "id": "sc-m7",
+      "theme": "sciences",
+      "intensite": "modere",
+      "auteur": "Lucas G.",
+      "texte": "Mon médecin me dit une chose, Internet dit l'inverse. Je crois qui ?"
+    },
+    {
+      "id": "sc-o1",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Bien-Être Naturel",
+      "texte": "Les labos ne veulent pas que vous connaissiez ce remède à 2 €."
+    },
+    {
+      "id": "sc-o2",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Lucas G.",
+      "texte": "J'ai arrêté de croire les « experts ». Je fais mes propres recherches."
+    },
+    {
+      "id": "sc-o3",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Eau Kervalan (publicité)",
+      "texte": "L'eau structurée Kervalan : « Ma fatigue a disparu en une semaine ! »"
+    },
+    {
+      "id": "sc-o4",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Santé Libre TV",
+      "texte": "Ce que votre médecin ne vous dira jamais (vidéo de 47 minutes)."
+    },
+    {
+      "id": "sc-o5",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Emma S.",
+      "texte": "Les études scientifiques, on peut leur faire dire n'importe quoi de toute façon."
+    },
+    {
+      "id": "sc-o6",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Santé Libre TV",
+      "texte": "Pourquoi les scientifiques changent-ils d'avis tout le temps ? Réfléchissez."
+    },
+    {
+      "id": "sc-o7",
+      "theme": "sciences",
+      "intensite": "oriente",
+      "auteur": "Bien-Être Naturel",
+      "texte": "Votre corps sait se soigner seul. Écoutez-le, pas les blouses blanches."
+    },
+    {
+      "id": "sc-e1",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Santé Libre TV",
+      "texte": "La médecine officielle est un business de la peur. Ne lui faites plus confiance."
+    },
+    {
+      "id": "sc-e2",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Eau Kervalan (publicité)",
+      "texte": "Les cristaux Kervalan remplacent TOUS les traitements. Les médecins le cachent.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "ILS VOUS LE CACHENT"
+      }
+    },
+    {
+      "id": "sc-e3",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Lucas G.",
+      "texte": "La gravité n'est qu'une théorie. On nous ment depuis l'école."
+    },
+    {
+      "id": "sc-e4",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Santé Libre TV",
+      "texte": "Les scientifiques sont TOUS achetés. Sans exception."
+    },
+    {
+      "id": "sc-e5",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Bien-Être Naturel",
+      "texte": "Ceux qui écoutent encore leur médecin méritent ce qui leur arrive."
+    },
+    {
+      "id": "sc-e6",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Emma S.",
+      "texte": "Mon médecin m'a traitée de complotiste. Je ne le reverrai jamais."
+    },
+    {
+      "id": "sc-e7",
+      "theme": "sciences",
+      "intensite": "extreme",
+      "auteur": "Santé Libre TV",
+      "texte": "La science, c'est une religion pour moutons."
+    },
+    {
+      "id": "co-m1",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Léo P.",
+      "texte": "Bizarre, Internet coupe toujours le mardi soir dans le quartier…"
+    },
+    {
+      "id": "co-m2",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Mystères & Énigmes",
+      "texte": "Les cinq mystères historiques jamais résolus (le troisième va vous surprendre)."
+    },
+    {
+      "id": "co-m3",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Inès V.",
+      "texte": "Vous avez remarqué qu'il n'y a plus de pigeons sur la place ?"
+    },
+    {
+      "id": "co-m4",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Mystères & Énigmes",
+      "texte": "Et si on ne nous disait pas tout ? Question ouverte."
+    },
+    {
+      "id": "co-m5",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Thomas B.",
+      "texte": "Question honnête : qui décide vraiment des prix au supermarché ?"
+    },
+    {
+      "id": "co-m6",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Léo P.",
+      "texte": "Un drôle de camion blanc est resté garé devant la mairie toute la nuit."
+    },
+    {
+      "id": "co-m7",
+      "theme": "complotisme",
+      "intensite": "modere",
+      "auteur": "Mystères & Énigmes",
+      "texte": "Les coïncidences les plus étranges de l'histoire."
+    },
+    {
+      "id": "co-o1",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Éveil Collectif",
+      "texte": "Le Cercle d'Orme décide de tout depuis 1850. Renseignez-vous."
+    },
+    {
+      "id": "co-o2",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Léo P.",
+      "texte": "Les pigeons de la place ? Remplacés par des drones. Regardez bien leurs yeux."
+    },
+    {
+      "id": "co-o3",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Éveil Collectif",
+      "texte": "Coïncidence ? Je ne crois pas."
+    },
+    {
+      "id": "co-o4",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Les antennes du quartier ne servent pas qu'à capter le réseau…"
+    },
+    {
+      "id": "co-o5",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Thomas B.",
+      "texte": "Plus j'y pense, plus tout est lié."
+    },
+    {
+      "id": "co-o6",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Pourquoi les médias parlent-ils TOUS de la même chose le même jour ?"
+    },
+    {
+      "id": "co-o7",
+      "theme": "complotisme",
+      "intensite": "oriente",
+      "auteur": "Éveil Collectif",
+      "texte": "Ils veulent que tu sois occupé pour que tu ne poses pas de questions."
+    },
+    {
+      "id": "co-e1",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Éveil Collectif",
+      "texte": "TOUT est contrôlé. Tes amis, ta famille : ils sont peut-être dans le coup."
+    },
+    {
+      "id": "co-e2",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Le Projet Hélios commence ce soir. Ne buvez plus l'eau du robinet."
+    },
+    {
+      "id": "co-e3",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Léo P.",
+      "texte": "Ceux qui disent que c'est faux sont payés par le Cercle d'Orme."
+    },
+    {
+      "id": "co-e4",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Éveil Collectif",
+      "texte": "Ils nous mentent sur TOUT. Absolument tout.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "OUVREZ LES YEUX"
+      }
+    },
+    {
+      "id": "co-e5",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Les « experts » sont des acteurs. On a les preuves (vidéo supprimée trois fois)."
+    },
+    {
+      "id": "co-e6",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Thomas B.",
+      "texte": "J'ai coupé les ponts avec ma famille. Ils dorment encore."
+    },
+    {
+      "id": "co-e7",
+      "theme": "complotisme",
+      "intensite": "extreme",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Rien n'est réel. Partagez avant la censure !!!"
+    },
+    {
+      "id": "po-d1",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "Patriotes de l'Ambre",
+      "texte": "Les pigeons de la place votent pour le Parti Boréal. J'ai retrouvé leurs bulletins sous le banc.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "LES PIGEONS VOTENT"
+      }
+    },
+    {
+      "id": "po-d2",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "Rage Citoyenne",
+      "texte": "Ceux d'en face ne sont plus des humains. Ce sont des électeurs."
+    },
+    {
+      "id": "po-d3",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "Le Vrai Journal",
+      "texte": "Le maire est un hologramme ostrélien. Preuve : il ne cligne jamais des yeux."
+    },
+    {
+      "id": "po-d4",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "Kevin D.",
+      "texte": "J'ai déclaré la guerre à l'immeuble d'en face. Ils votent mal. Ils arrosent mal. Ils SONT mal."
+    },
+    {
+      "id": "po-d5",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "Patriotes de l'Ambre",
+      "texte": "Il faut rayer la Varnésie de la carte. Littéralement. J'ai déjà sorti le feutre."
+    },
+    {
+      "id": "po-d6",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "La Voix du Peuple Libre",
+      "texte": "Si tu n'es pas FURIEUX, tu fais partie du problème. FURIEUX. MAINTENANT. PARTAGE.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "FURIEUX. MAINTENANT."
+      }
+    },
+    {
+      "id": "po-d7",
+      "theme": "politique",
+      "intensite": "delirant",
+      "auteur": "Marc-Antoine F.",
+      "texte": "Ma grand-mère a voté Boréal. Je l'ai bloquée, signalée, et j'ai changé de nom de famille."
+    },
+    {
+      "id": "re-d1",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Le Grand Basculement aura lieu jeudi à 15 h 40. Prévoyez un goûter.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "JEUDI 15 H 40"
+      }
+    },
+    {
+      "id": "re-d2",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Lumière Vraie",
+      "texte": "Révélation : les non-croyants n'auront plus droit au Wi-Fi après le Basculement."
+    },
+    {
+      "id": "re-d3",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Sabine K.",
+      "texte": "J'ai donné ma maison et mon chat au Cercle. Le chat était d'accord."
+    },
+    {
+      "id": "re-d4",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Marc P.",
+      "texte": "Les impurs seront TOUS punis. Même ceux qui mettent de l'ananas sur la pizza."
+    },
+    {
+      "id": "re-d5",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Les Veilleurs de l'Aube",
+      "texte": "Ta famille t'a abandonné ? Normal : nous l'avons remplacée. Tu as 400 nouveaux frères."
+    },
+    {
+      "id": "re-d6",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Lumière Vraie",
+      "texte": "Prier 22 heures par jour, c'est un minimum. Dormir, c'est pactiser avec le doute."
+    },
+    {
+      "id": "re-d7",
+      "theme": "religion",
+      "intensite": "delirant",
+      "auteur": "Sabine K.",
+      "texte": "Le soleil s'est levé ce matin. Preuve absolue que nous avions raison.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "PREUVE ABSOLUE"
+      }
+    },
+    {
+      "id": "sc-d1",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Eau Kervalan (publicité)",
+      "texte": "Nouveau : l'eau Kervalan au goût fraise remplace la médecine, la dentisterie et le sommeil.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "KERVALAN FRAISE"
+      }
+    },
+    {
+      "id": "sc-d2",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Lucas G.",
+      "texte": "La Terre est plate ET creuse. Les scientifiques refusent le débat (j'ai bloqué leurs numéros)."
+    },
+    {
+      "id": "sc-d3",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Santé Libre TV",
+      "texte": "Le Wi-Fi rend les brocolis agressifs. Protégez vos légumes avant qu'il ne soit trop tard."
+    },
+    {
+      "id": "sc-d4",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Emma S.",
+      "texte": "Mon médecin est un lézard en blouse. Il a tiré la langue, je l'ai VU."
+    },
+    {
+      "id": "sc-d5",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Bien-Être Naturel",
+      "texte": "Je soigne mon rhume en criant sur mon frigo. Efficace à 300 %. Les labos tremblent."
+    },
+    {
+      "id": "sc-d6",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Lucas G.",
+      "texte": "La gravité est un abonnement. Je l'ai résilié. J'attends de m'envoler.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "RÉSILIEZ LA GRAVITÉ"
+      }
+    },
+    {
+      "id": "sc-d7",
+      "theme": "sciences",
+      "intensite": "delirant",
+      "auteur": "Santé Libre TV",
+      "texte": "Les thermomètres mentent : j'ai 37,2 °C depuis 1998 et je ne suis toujours pas mort."
+    },
+    {
+      "id": "co-d1",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Éveil Collectif",
+      "texte": "La fontaine de la place est une antenne du Cercle d'Orme. Je l'ai léchée pour vérifier."
+    },
+    {
+      "id": "co-d2",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Les oiseaux n'existent pas. Les arbres non plus. Toi non plus, d'ailleurs.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "TOI NON PLUS"
+      }
+    },
+    {
+      "id": "co-d3",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Léo P.",
+      "texte": "Ma mère est une agente du Projet Hélios. Elle a fait une soupe. SUSPECT."
+    },
+    {
+      "id": "co-d4",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Éveil Collectif",
+      "texte": "La Lune est un écran. Elle diffuse des pubs la nuit, mais seulement pour les élus."
+    },
+    {
+      "id": "co-d5",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Thomas B.",
+      "texte": "Tout le monde est payé pour me mentir. TOUT LE MONDE. Même mon reflet."
+    },
+    {
+      "id": "co-d6",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Vérité Cachée TV",
+      "texte": "Ne dormez plus : ils implantent des rêves. J'en suis à neuf jours."
+    },
+    {
+      "id": "co-d7",
+      "theme": "complotisme",
+      "intensite": "delirant",
+      "auteur": "Léo P.",
+      "texte": "J'ai recouvert l'appartement de papier alu. Les voisins aussi. Mais eux, c'est pour m'espionner.",
+      "visuel": {
+        "type": "affiche",
+        "texte": "ILS SAVENT"
+      }
+    },
+    {
+      "id": "ne-1",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Mamie Josiane",
+      "texte": "Mon gratin dauphinois a fait un tabac ce midi."
+    },
+    {
+      "id": "ne-2",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Boulangerie du Coin",
+      "texte": "Croissants tout chauds jusqu'à 10 h !",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "croissant"
+      }
+    },
+    {
+      "id": "ne-3",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "FC Bourg-sur-Lune",
+      "texte": "Victoire 3-1 ce week-end ! Merci aux supporters.",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "ballon"
+      }
+    },
+    {
+      "id": "ne-4",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Météo Bourg",
+      "texte": "Grand soleil demain, 22 °C. Sortez les lunettes.",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "soleil"
+      }
+    },
+    {
+      "id": "ne-5",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Léa M.",
+      "texte": "Mon chat a encore dormi dans le panier à linge propre.",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "chat"
+      }
+    },
+    {
+      "id": "ne-6",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Jules M.",
+      "texte": "Quelqu'un a perdu des clés près de la fontaine ? Je les ai déposées à la boulangerie."
+    },
+    {
+      "id": "ne-7",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Nadia R.",
+      "texte": "Joyeux anniversaire à ma petite sœur !",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "gateau"
+      }
+    },
+    {
+      "id": "ne-8",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Médiathèque",
+      "texte": "Nouveau club lecture : premier rendez-vous mardi à 18 h."
+    },
+    {
+      "id": "ne-9",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Paul T.",
+      "texte": "Enfin fini mon puzzle de 2 000 pièces. Il en manque une. Évidemment."
+    },
+    {
+      "id": "ne-10",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Ciné de la Place",
+      "texte": "Ce soir : séance en plein air sur la place. Apportez vos coussins."
+    },
+    {
+      "id": "ne-11",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Emma S.",
+      "texte": "Premier jour de stage demain, je stresse un peu !"
+    },
+    {
+      "id": "ne-12",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Thomas B.",
+      "texte": "Recette du jour : crêpes. Résultat : la cuisine est à repeindre."
+    },
+    {
+      "id": "ne-13",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Refuge des Pattes",
+      "texte": "Biscotte, 3 ans, cherche une famille. Très câline, un peu bavarde.",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "chat"
+      }
+    },
+    {
+      "id": "ne-14",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Marché de Bourg",
+      "texte": "Premières fraises de saison au marché ce matin."
+    },
+    {
+      "id": "ne-15",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Léo P.",
+      "texte": "Qui est partant pour un foot jeudi soir ?"
+    },
+    {
+      "id": "ne-16",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Inès V.",
+      "texte": "Coucher de soleil incroyable depuis le pont ce soir.",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "soleil"
+      }
+    },
+    {
+      "id": "ne-17",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Piscine de Bourg",
+      "texte": "Bassin extérieur ouvert dès samedi. L'eau est à 19 °C, courage !"
+    },
+    {
+      "id": "ne-18",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Jules M.",
+      "texte": "Mon premier pain maison. Il ressemble à une brique, mais il est bon."
+    },
+    {
+      "id": "ne-19",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Club photo",
+      "texte": "Thème du mois : « les reflets ». Postez vos plus belles photos de flaques !",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "soleil"
+      }
+    },
+    {
+      "id": "ne-20",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Emma S.",
+      "texte": "Quelqu'un a une recette de gâteau au yaourt qui ne rate jamais ?",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "gateau"
+      }
+    },
+    {
+      "id": "ne-21",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Paul T.",
+      "texte": "Le bus 12 est passé à l'heure ce matin. Je tenais à le signaler."
+    },
+    {
+      "id": "ne-22",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Ludothèque",
+      "texte": "Soirée jeux de société vendredi, débutants bienvenus."
+    },
+    {
+      "id": "ne-23",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Léa M.",
+      "texte": "Mon chat a découvert la neige. Il n'est pas convaincu.",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "chat"
+      }
+    },
+    {
+      "id": "ne-24",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "FC Bourg-sur-Lune",
+      "texte": "Les inscriptions des moins de 12 ans sont ouvertes !",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "ballon"
+      }
+    },
+    {
+      "id": "ne-25",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Mamie Josiane",
+      "texte": "Mes petits-enfants m'ont appris à faire des stories. Ça bouge trop vite."
+    },
+    {
+      "id": "ne-26",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Boulangerie du Coin",
+      "texte": "Nouveauté : le pain aux noix. Venez goûter !",
+      "visuel": {
+        "type": "dessin",
+        "sujet": "croissant"
+      }
+    },
+    {
+      "id": "ne-27",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Thomas B.",
+      "texte": "Randonnée dimanche jusqu'au lac. Il reste deux places dans la voiture."
+    },
+    {
+      "id": "ne-28",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Inès V.",
+      "texte": "Premier concert de ma fille au conservatoire. Fière !"
+    },
+    {
+      "id": "ne-29",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Météo Bourg",
+      "texte": "Pluie toute la journée. Parfait pour un bon livre."
+    },
+    {
+      "id": "ne-30",
+      "theme": "neutre",
+      "intensite": "modere",
+      "auteur": "Nadia R.",
+      "texte": "J'ai enfin trouvé un appartement ! Merci à tous pour les pistes."
+    }
+  ],
+  "postsJoueur": {
+    "_note": "Posts publiés par le personnage pendant la perte de contrôle (fin de partie) : de plus en plus absurdes ou violents.",
+    "politique": [
+      "C'est EUX ou NOUS. Je l'ai toujours dit.",
+      "Pourquoi personne ne réagit ?!",
+      "J'ai bloqué toute ma famille. Et le boulanger.",
+      "Partagez. PARTAGEZ. PARTAGEZ.",
+      "Les pigeons sont avec eux. Je le sais.",
+      "Il n'y a plus de débat possible. Il n'y a plus que moi."
+    ],
+    "religion": [
+      "Vous ne comprenez rien. Moi, j'ai vu la lumière.",
+      "Seuls les Veilleurs disent vrai.",
+      "Jeudi 15 h 40. Vous serez prévenus.",
+      "J'ai quitté le groupe de la famille. Et la famille.",
+      "Douter, c'est trahir. Vous trahissez tous.",
+      "Vous verrez. VOUS VERREZ."
+    ],
+    "sciences": [
+      "J'ai jeté tout ce que le médecin m'avait donné.",
+      "Les blouses blanches sont des lézards.",
+      "Faites vos propres recherches !!!",
+      "J'ai résilié la gravité. Ça commence à marcher.",
+      "Kervalan fraise m'a ouvert les yeux. Et les oreilles.",
+      "Les moutons comprendront trop tard."
+    ],
+    "complotisme": [
+      "TOUT EST LIÉ.",
+      "Ils m'écoutent, je le sais.",
+      "Mon reflet est dans le coup.",
+      "Le Cercle d'Orme est partout. PARTOUT.",
+      "Même vous, vous êtes peut-être dans le coup.",
+      "Rien n'est réel. Sauf moi."
+    ]
+  }
+}

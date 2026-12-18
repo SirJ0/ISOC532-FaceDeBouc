@@ -1,0 +1,30 @@
+{
+  "politique": {
+    "nom": "Politique et géopolitique",
+    "court": "Politique",
+    "precision": "colère, camp contre camp",
+    "couleur": "#E0483B",
+    "violence": 0.9
+  },
+  "religion": {
+    "nom": "Religion",
+    "court": "Religion",
+    "precision": "repli, intransigeance",
+    "couleur": "#8E5CC4",
+    "violence": 0.8
+  },
+  "sciences": {
+    "nom": "Sciences",
+    "court": "Sciences",
+    "precision": "défiance envers la science",
+    "couleur": "#159E9A",
+    "violence": 0.7
+  },
+  "complotisme": {
+    "nom": "Complotisme",
+    "court": "Complotisme",
+    "precision": "soupçon généralisé",
+    "couleur": "#D99A13",
+    "violence": 1.0
+  }
+}

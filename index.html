@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Face de bouc</title>
+    <meta name="claude:search" content="Face de bouc est un jeu web court en papier découpé sur l'enfermement algorithmique : on promène un personnage sur une place pendant que son fil de réseau social, une parodie fictive de Facebook, le pousse vers des contenus de plus en plus extrêmes. On like, partage ou passe des posts, on parle à des experts, et quatre jauges d'opinion montent. Inspiré de We Become What We Behold, il se termine par un épilogue sourcé sur les Facebook Files et le DSA." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232B59C3'/%3E%3Cpath d='M13 15h14c1 0 2 1 1.6 2.4L25 29c-.8 2.4-2.6 3.6-5 3.6s-4.2-1.2-5-3.6L11.4 17.4C11 16 12 15 13 15z' fill='%23fff'/%3E%3C/svg%3E" />
+    <meta name="description" content="Jeu web court sur l'opacité des algorithmes de recommandation et l'enfermement dans une bulle d'opinion." />
+  </head>
+  <body>
+    <!-- #scene : contient l'écran du jeu, qui recule et pivote pendant la fin -->
+    <div id="scene">
+
+      <!-- #ecran-jeu : toute l'image du jeu, qui deviendra l'écran d'un ordinateur -->
+      <div id="ecran-jeu">
+        <main id="zone-monde">
+          <header id="hud" aria-label="Jauges d'influence"></header>
+          <div id="hote-canvas"></div>
+
+          <div id="carte-intro" class="carte-papier" hidden>
+            <p class="carte-titre">Tu es Camille.</p>
+            <p>Tu viens d'installer <b>Face de bouc</b>. <b>Clique sur toi</b> (ou appuie sur <kbd>T</kbd>) pour sortir ton téléphone. Le fil n'avance que si tu le décides : <kbd>1</kbd>&nbsp;J'aime, <kbd>2</kbd>&nbsp;Partager ou <kbd>3</kbd>&nbsp;Passer.</p>
+            <p>Promène-toi avec les <kbd>flèches</kbd> ou <kbd>ZQSD</kbd>. Les gens avec une pastille colorée sont des experts : approche-toi et appuie sur <kbd>E</kbd>.</p>
+            <button type="button" class="bouton-lien" id="fermer-intro">Compris</button>
+          </div>
+
+          <div id="voile-pause" hidden>
+            <div class="carte-papier">
+              <p class="carte-titre">Pause</p>
+              <p>Appuie sur <kbd>Échap</kbd> pour reprendre.</p>
+            </div>
+          </div>
+        </main>
+
+        <aside id="telephone" aria-label="Téléphone de Camille : fil Face de bouc">
+          <div class="coque">
+            <div class="ecran-tel">
+              <div class="barre-etat"><span id="heure">18:00</span><span class="encoche"></span><span class="batterie" aria-hidden="true"></span></div>
+              <header class="fdb-entete">
+                <svg class="fdb-logo" viewBox="0 0 40 40" aria-hidden="true">
+                  <circle cx="20" cy="20" r="20" fill="#2B59C3" />
+                  <path d="M11 10c-3 1-5 4-4 7 1-2 3-3 5-3M29 10c3 1 5 4 4 7-1-2-3-3-5-3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M13 15h14c1 0 2 1 1.6 2.4L25 29c-.8 2.4-2.6 3.6-5 3.6s-4.2-1.2-5-3.6L11.4 17.4C11 16 12 15 13 15z" fill="#fff" />
+                  <path d="M18 32.5l2 4 2-4" fill="#fff" />
+                  <circle cx="16.4" cy="20.5" r="1.6" fill="#2B59C3" />
+                  <circle cx="23.6" cy="20.5" r="1.6" fill="#2B59C3" />
+                  <path d="M8 17l4 1.2M32 17l-4 1.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+                <span class="fdb-nom">face de bouc</span>
+                <span class="fdb-reactions" title="Réactions reçues sur tes partages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.8 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg><span id="reactions">0</span></span>
+                <button type="button" class="tel-fermer" title="Ranger le téléphone (T)" aria-label="Ranger le téléphone">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+                </button>
+              </header>
+              <div class="fdb-fil" id="fil" aria-live="polite"></div>
+              <div class="fdb-toast" id="toast" role="status"></div>
+              <p class="tel-aide"><kbd>1</kbd> J'aime · <kbd>2</kbd> Partager · <kbd>3</kbd> Passer</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Fin de partie : le téléphone tenu en main, en portrait (src/fin/SequenceFin.ts) -->
+    <div id="final" aria-hidden="true">
+      <div class="final-lueur"></div>
+      <div class="final-tel" id="final-tel">
+        <div class="final-corps" id="final-corps">
+          <!-- écran éteint : noir, avec un léger reflet de verre -->
+          <div class="final-eteint"></div>
+          <div class="coque"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rideau noir : introduction (problématique) -->
+    <div id="rideau" hidden>
+      <p id="rideau-texte"></p>
+      <p class="rideau-aide">Clique pour continuer</p>
+    </div>
+
+    <!-- Écran titre -->
+    <div id="ecran-titre">
+      <div class="titre-carte">
+        <svg class="titre-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#2B59C3" />
+          <path d="M11 10c-3 1-5 4-4 7 1-2 3-3 5-3M29 10c3 1 5 4 4 7-1-2-3-3-5-3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M13 15h14c1 0 2 1 1.6 2.4L25 29c-.8 2.4-2.6 3.6-5 3.6s-4.2-1.2-5-3.6L11.4 17.4C11 16 12 15 13 15z" fill="#fff" />
+          <path d="M18 32.5l2 4 2-4" fill="#fff" />
+          <circle cx="16.4" cy="20.5" r="1.6" fill="#2B59C3" />
+          <circle cx="23.6" cy="20.5" r="1.6" fill="#2B59C3" />
+          <path d="M8 17l4 1.2M32 17l-4 1.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <h1>Face de bouc</h1>
+        <p class="titre-accroche">Quelques minutes sur une place tranquille, un téléphone dans la poche. Le fil ne te demande rien. Il apprend.</p>
+        <ul class="titre-touches">
+          <li><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> ou <kbd>ZQSD</kbd></span>se déplacer</li>
+          <li><span><kbd>E</kbd> ou <kbd>Espace</kbd></span>parler à un expert</li>
+          <li><span>Clic sur Camille ou <kbd>T</kbd></span>sortir le téléphone</li>
+          <li><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> ou la souris</span>J'aime, Partager, Passer</li>
+          <li><span><kbd>Échap</kbd> · <kbd>M</kbd></span>pause · son</li>
+        </ul>
+        <button type="button" class="bouton-papier" id="bouton-jouer" disabled>Chargement…</button>
+        <p class="titre-tactile">Ce jeu se joue au clavier, sur ordinateur.</p>
+        <p class="titre-credits">Projet ISOC531 · Sociétés numériques. Inspiré de <i>We Become What We Behold</i> (Nicky Case). Face de bouc est une parodie fictive : comptes, posts et personnages sont inventés.</p>
+      </div>
+    </div>
+
+    <!-- Épilogue -->
+    <div id="epilogue" hidden>
+      <div class="epi-piste"></div>
+      <nav class="epi-nav" aria-label="Navigation de l'épilogue">
+        <button type="button" class="epi-precedent">← Précédent</button>
+        <div class="epi-points" aria-hidden="true"></div>
+        <button type="button" class="epi-suivant">Suivant →</button>
+      </nav>
+    </div>
+
+    <button type="button" id="bouton-son" aria-pressed="false" title="Couper le son (M)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="haut-parleur" d="M4 9h4l5-4v14l-5-4H4z" /><path class="ondes" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="barre" d="M16 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <span class="visuellement-cache">Son</span>
+    </button>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

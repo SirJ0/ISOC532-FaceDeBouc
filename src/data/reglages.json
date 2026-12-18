@@ -1,0 +1,81 @@
+{
+  "_note": "Valeurs d'équilibrage. Les jauges vont de 0 à 'seuilFin' : la partie se termine dès qu'une jauge l'atteint.",
+  "seuilFin": 50,
+  "poidsTheme": {
+    "_formule": "poids d'un thème = base + facteur × jauge ^ exposant, puis × repetition pour chacun des 2 derniers posts du même thème",
+    "base": 10,
+    "facteur": 0.2,
+    "exposant": 1.6,
+    "repetition": 0.7
+  },
+  "poidsNeutre": {
+    "_formule": "poids des posts neutres = base × (1 − attenuation × jaugeMax/seuilFin)",
+    "base": 60,
+    "attenuation": 0.6
+  },
+  "gains": {
+    "like": {
+      "modere": 2.5,
+      "oriente": 4,
+      "extreme": 6,
+      "delirant": 8
+    },
+    "partage": {
+      "modere": 4.5,
+      "oriente": 7,
+      "extreme": 10,
+      "delirant": 13
+    },
+    "tempsParSeconde": 0,
+    "multiplicateurTemps": {
+      "modere": 1,
+      "oriente": 1.5,
+      "extreme": 2,
+      "delirant": 2.5
+    },
+    "plafondTempsParPost": 3,
+    "_noteTemps": "Temps de lecture : désactivé (0). Seuls les clics du joueur (J'aime, Partager) font monter les jauges. Mettre une valeur > 0 (ex. 0,26 point/s) pour que lire un post compte aussi."
+  },
+  "pression": {
+    "_note": "Multiplie les gains de temps de lecture par (1 + minutes × parMinute). Sans effet tant que tempsParSeconde vaut 0.",
+    "parMinute": 0.3
+  },
+  "notifications": {
+    "_note": "Téléphone fermé : une notification arrive toutes les X à Y secondes, pour donner envie de le rouvrir. Aucun effet sur les jauges.",
+    "min": 5,
+    "max": 9
+  },
+  "experts": {
+    "_formule": "baisse = effetDeBase × (1 − jauge/seuilFin)²",
+    "effetDeBase": 8,
+    "recharge": 14,
+    "distanceInteraction": 95
+  },
+  "apparence": {
+    "_note": "Seuils (en part de seuilFin) de la jauge la plus haute pour les 4 stades d'apparence du joueur.",
+    "seuils": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "desaturationMax": 0.78
+  },
+  "reactionsPartage": {
+    "modere": [
+      2,
+      8
+    ],
+    "oriente": [
+      8,
+      30
+    ],
+    "extreme": [
+      25,
+      90
+    ],
+    "delirant": [
+      80,
+      300
+    ]
+  }
+}

@@ -1,0 +1,1305 @@
+/*
+  VOICE   : un jeu de papier découpé, chaleureux au début, inquiétant à la fin.
+  IDEA    : une maquette en carton (kraft, découpes, scotch) posée sur une table.
+  PICTURE : la place vue de dessus + le téléphone qui brille à côté.
+  COLOUR  : kraft #CDB28A, papier #FBF8F1, encre #2A211B, bleu « bouc » #2B59C3,
+            et les quatre couleurs de jauges.
+  TYPE    : Fredoka (titres, étiquettes) ; police système dans le téléphone.
+  LAYOUT  : jauges en haut, monde au centre, téléphone en panneau à droite.
+*/
+
+:root {
+  --kraft: #cdb28a;
+  --kraft-fonce: #b39467;
+  --papier: #fbf8f1;
+  --encre: #2a211b;
+  --encre-douce: #6b5d50;
+  --bouc: #2b59c3;
+  --ombre: 0 3px 0 rgba(60, 38, 16, 0.18), 0 10px 24px rgba(60, 38, 16, 0.18);
+  --police: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --police-app: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --largeur-tel: clamp(250px, 19vw, 300px);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: clip;
+  background: #05060b;
+  color: var(--encre);
+  font: 16px/1.5 var(--police);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border: 2px solid currentColor;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  font: 600 0.82em/1.45 var(--police);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post,
+  .jauge-delta,
+  .fdb-toast {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scène et écran de jeu                                               */
+/* ------------------------------------------------------------------ */
+
+#scene {
+  position: fixed;
+  inset: 0;
+  transform-origin: 50% 40%;
+}
+
+#ecran-jeu {
+  position: absolute;
+  inset: 0;
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.12) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(80, 50, 20, 0.08) 0 1px, transparent 2px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.06));
+  background-size: 23px 23px, 17px 17px, 100% 100%;
+  transform-origin: 50% 50%;
+  /* clip (et non hidden) : la main qui dépasse ne doit jamais rendre l'écran défilable */
+  overflow: clip;
+}
+#ecran-jeu.allume {
+  box-shadow: 0 0 90px 30px rgba(170, 205, 255, 0.28);
+}
+
+#zone-monde {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#hote-canvas {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+#hote-canvas canvas {
+  display: block;
+  transition: filter 1.2s linear;
+}
+body.en-fin #hote-canvas canvas {
+  transition: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Jauges                                                              */
+/* ------------------------------------------------------------------ */
+
+#hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 18px);
+  padding: 12px clamp(12px, 1.6vw, 24px) 6px;
+  z-index: 2;
+}
+
+.jauge {
+  position: relative;
+  padding: 8px 12px 7px;
+  background: var(--papier);
+  border-radius: 6px;
+  box-shadow: var(--ombre);
+  transform: rotate(-0.6deg);
+}
+.jauge:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+/* morceau de scotch */
+.jauge::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 46px;
+  height: 14px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(255, 245, 215, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.jauge-titre {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.jauge-titre .icone-theme {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
+}
+.jauge-nom {
+  font-weight: 600;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.15;
+}
+.jauge-sur {
+  margin-left: -6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+.jauge-valeur {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+.jauge-barre {
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 6px;
+  background: #ece5d6;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.jauge-barre i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c);
+  border-radius: 6px;
+  transition: width 0.35s ease-out;
+}
+.jauge-precision {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--encre-douce);
+}
+.jauge.critique .jauge-barre i {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+.jauge-delta {
+  position: absolute;
+  right: 10px;
+  top: -4px;
+  font-weight: 700;
+  font-size: 15px;
+  pointer-events: none;
+  animation: monte 1.3s ease-out forwards;
+}
+.jauge-delta.hausse {
+  color: var(--c);
+}
+.jauge-delta.baisse {
+  color: #2e8b57;
+}
+@keyframes monte {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -26px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cartes papier (intro, pause)                                        */
+/* ------------------------------------------------------------------ */
+
+.carte-papier {
+  background: var(--papier);
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+  padding: 16px 20px;
+  max-width: 430px;
+}
+.carte-papier p {
+  margin: 0 0 8px;
+}
+.carte-titre {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+#carte-intro {
+  position: absolute;
+  left: 72px;
+  bottom: clamp(16px, 2vw, 30px);
+  z-index: 3;
+  transform: rotate(-1deg);
+  max-width: 390px;
+  font-size: 14px;
+}
+#carte-intro[hidden],
+#voile-pause[hidden] {
+  display: none;
+}
+
+#voile-pause {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(42, 33, 27, 0.35);
+}
+
+.bouton-papier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 34px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bouc);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1d3f8f, 0 10px 20px rgba(29, 63, 143, 0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.bouton-papier:hover {
+  transform: translateY(-1px);
+}
+.bouton-papier:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1d3f8f, 0 4px 10px rgba(29, 63, 143, 0.3);
+}
+.bouton-papier:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.bouton-papier:focus-visible,
+.bouton-lien:focus-visible,
+.actions button:focus-visible {
+  outline: 3px solid #f2c14e;
+  outline-offset: 3px;
+}
+
+.bouton-lien {
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--bouc);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Téléphone et fil Face de bouc                                       */
+/* ------------------------------------------------------------------ */
+
+/* Le téléphone est rangé par défaut ; il sort en glissant quand on clique sur Camille */
+#telephone {
+  position: absolute;
+  z-index: 4;
+  top: 104px;
+  right: 34px;
+  bottom: 118px;
+  width: var(--largeur-tel);
+  max-height: 700px;
+  transform: translateX(calc(100% + 60px)) rotate(6deg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.36s cubic-bezier(0.3, 0.9, 0.3, 1.15),
+    opacity 0.2s,
+    visibility 0s 0.36s;
+}
+/* Fissures de la fin (src/fin/Fissures.ts) : au-dessus de tout, jauges et téléphone compris */
+.fissures {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#telephone.ouvert {
+  transform: rotate(1.2deg);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.36s cubic-bezier(0.3, 0.9, 0.3, 1.15),
+    opacity 0.2s,
+    visibility 0s;
+}
+
+.coque {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 9px;
+  border-radius: 34px;
+  background: linear-gradient(160deg, #3a3d46, #1c1e24);
+  box-shadow: 0 0 0 3px #fff, 0 6px 0 3px rgba(60, 38, 16, 0.25), 0 18px 40px rgba(40, 25, 10, 0.35);
+}
+
+/* Main qui tient le téléphone (src/ui/Main.ts) : repère calé sur la largeur du téléphone */
+.main {
+  position: absolute;
+  left: calc(var(--largeur-tel) * -0.125);
+  top: calc(100% - var(--largeur-tel) * 0.8);
+  width: calc(var(--largeur-tel) * 1.25);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 0 rgba(60, 38, 16, 0.22));
+}
+.main-arriere {
+  z-index: 0;
+}
+.main-avant {
+  z-index: 2;
+}
+
+.ecran-tel {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background: #eef0f4;
+  overflow: hidden;
+  font-family: var(--police-app);
+}
+
+.barre-etat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 22px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+}
+.encoche {
+  width: 76px;
+  height: 20px;
+  border-radius: 12px;
+  background: #1c1e24;
+}
+.batterie {
+  width: 24px;
+  height: 11px;
+  border: 2px solid var(--encre);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--encre) 70%, transparent 70%) content-box;
+  padding: 1px;
+}
+
+.fdb-entete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 10px;
+  background: #fff;
+  border-bottom: 1px solid #dde1e8;
+}
+.fdb-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.fdb-nom {
+  flex: 1;
+  white-space: nowrap;
+  font: 700 17px/1 var(--police);
+  letter-spacing: -0.5px;
+  color: var(--bouc);
+}
+.tel-fermer {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: #eef0f4;
+  color: #4b5563;
+  cursor: pointer;
+}
+.tel-fermer svg {
+  width: 16px;
+  height: 16px;
+}
+.tel-fermer:hover {
+  background: #e2e6ee;
+}
+.tel-aide {
+  margin: 0;
+  padding: 7px 8px 10px;
+  border-top: 1px solid #dde1e8;
+  background: #fff;
+  font-size: 11px;
+  text-align: center;
+  color: #6a7280;
+}
+.tel-aide kbd {
+  font-size: 10px;
+  min-width: 1.4em;
+  border-width: 1px 1px 2px;
+}
+.fdb-reactions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffe3e6;
+  color: #d6304a;
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.fdb-reactions svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+.fdb-reactions.vibre {
+  animation: vibre 0.5s;
+}
+@keyframes vibre {
+  25% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+  60% {
+    transform: scale(0.95) rotate(4deg);
+  }
+}
+
+.fdb-fil {
+  flex: 1;
+  overflow: hidden auto;
+  padding: 8px 8px 20px;
+  scrollbar-width: none;
+}
+
+.post {
+  margin: 0 0 8px;
+  padding: 10px 11px 8px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-size: 13.5px;
+  line-height: 1.38;
+  opacity: 0.72;
+  animation: arrive 0.32s ease-out;
+}
+.post.actif {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--bouc), 0 6px 18px rgba(43, 89, 195, 0.18);
+}
+.post.du-joueur {
+  opacity: 1;
+  background: #fff3f1;
+  box-shadow: 0 0 0 2px #e0483b;
+}
+/* Posts « délirants » : absurdes ou hardcore, ils crient visuellement */
+.post.delirant {
+  background: #fffbe6;
+  box-shadow: 0 0 0 2px #1b1b1b, 3px 3px 0 2px #e0483b;
+  rotate: -0.8deg;
+}
+.post.delirant.actif {
+  box-shadow: 0 0 0 3px #1b1b1b, 4px 4px 0 3px #e0483b;
+  animation: arrive 0.32s ease-out, tremble 0.18s linear 0.32s 6;
+}
+.post.delirant .texte {
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.2px;
+}
+.post.delirant .compteurs {
+  color: #c0392b;
+  font-weight: 700;
+}
+@keyframes tremble {
+  25% {
+    translate: -1.5px 0.5px;
+  }
+  75% {
+    translate: 1.5px -0.5px;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+.post header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+.post header div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.post-cat {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+}
+.post-cat .icone-theme {
+  width: 22px;
+  height: 22px;
+}
+.post header strong {
+  font-size: 14px;
+}
+.post header span {
+  font-size: 12px;
+  color: #6a7280;
+}
+.post .texte {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.visuel {
+  margin: 4px -11px 6px;
+}
+.visuel.dessin svg {
+  display: block;
+  width: 100%;
+  height: 96px;
+}
+.visuel.affiche {
+  display: grid;
+  place-items: center;
+  min-height: 80px;
+  padding: 12px;
+  background: repeating-linear-gradient(-45deg, #1b1b1b 0 14px, #252525 14px 28px);
+  color: #ffde4a;
+  font: 700 20px/1.05 var(--police);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #c0392b;
+}
+.compteurs {
+  font-size: 12px;
+  color: #6a7280;
+}
+.trace {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bouc);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e6e9ee;
+}
+.actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 40px;
+  padding: 4px 1px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #4b5563;
+  font: 600 13px/1 var(--police-app);
+  cursor: pointer;
+}
+.actions button:hover {
+  background: #eef2fb;
+  color: var(--bouc);
+}
+.actions svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex: none;
+}
+
+.fdb-toast {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(28, 30, 36, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  translate: 0 20px;
+  pointer-events: none;
+}
+.fdb-toast.visible {
+  animation: toast 3s ease forwards;
+}
+@keyframes toast {
+  10%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Fin : téléphone tenu en main, écran qui s'éteint, zoom               */
+/* ------------------------------------------------------------------ */
+
+#final {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+#final.visible {
+  visibility: visible;
+}
+.final-lueur {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 34% 46% at 50% 45%, rgba(170, 205, 255, 0.22), rgba(170, 205, 255, 0.05) 60%, transparent 80%);
+}
+.final-tel {
+  position: relative;
+}
+/* Le téléphone final est tenu en portrait, par la même main que dans le jeu */
+.final-corps {
+  position: absolute;
+  inset: 0;
+}
+/* Écran éteint d'un coup (étape 3 de la fin) */
+.final-eteint {
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  border-radius: 34px;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 38%, transparent 39%),
+    #030305;
+  opacity: 0;
+}
+#final.eteint .final-eteint {
+  opacity: 1;
+}
+#final.eteint .final-lueur {
+  opacity: 0 !important;
+}
+/* Cadre seul (centre transparent) : l'image du jeu se voit à travers */
+.final-corps .coque {
+  padding: 0;
+  border: 12px solid #1c1e24;
+  border-radius: 46px;
+  background: transparent;
+  box-shadow: 0 0 0 3px #fff, 0 0 60px 10px rgba(170, 205, 255, 0.25);
+}
+
+/* opacity en plus de visibility : un descendant « visibility: visible » resterait affiché */
+body.noir #scene,
+body.noir #final {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Rideau noir de l'introduction */
+#rideau {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 8vh 8vw;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  cursor: pointer;
+}
+#rideau[hidden] {
+  display: none;
+}
+#rideau.visible {
+  opacity: 1;
+}
+#rideau-texte {
+  margin: 0;
+  max-width: 21em;
+  color: #fff;
+  font: 600 clamp(26px, 3.4vw, 46px) / 1.22 var(--police);
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+#rideau-texte.visible {
+  opacity: 1;
+}
+.rideau-aide {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Écran titre                                                         */
+/* ------------------------------------------------------------------ */
+
+#ecran-titre {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  /* Opaque : le jeu ne se découvre qu'après la problématique */
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.14) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(80, 50, 20, 0.09) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 45%, rgba(255, 248, 230, 0.35), transparent 70%);
+  background-size: 23px 23px, 17px 17px, 100% 100%;
+  transition: opacity 0.5s;
+}
+#ecran-titre[hidden] {
+  display: none;
+}
+#ecran-titre.ferme {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.titre-carte {
+  width: min(600px, 100%);
+  padding: clamp(24px, 4vw, 42px);
+  background: var(--papier);
+  border-radius: 16px;
+  box-shadow: 0 0 0 7px #fff, 0 12px 0 7px rgba(60, 38, 16, 0.22), 0 30px 60px rgba(30, 18, 6, 0.4);
+  transform: rotate(-1.2deg);
+  text-align: center;
+}
+.titre-logo {
+  width: 84px;
+  height: 84px;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.18));
+}
+#ecran-titre h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(42px, 6vw, 64px);
+  line-height: 1.02;
+  font-weight: 700;
+  color: var(--bouc);
+  letter-spacing: -1px;
+}
+.titre-accroche {
+  margin: 0 auto 18px;
+  max-width: 34em;
+  font-size: 18px;
+  color: var(--encre);
+  text-wrap: balance;
+}
+.titre-touches {
+  display: grid;
+  gap: 6px;
+  margin: 0 auto 22px;
+  padding: 14px 16px;
+  max-width: 440px;
+  list-style: none;
+  text-align: left;
+  background: #f1ebdd;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.titre-touches li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--encre-douce);
+}
+.titre-touches span {
+  color: var(--encre);
+}
+.titre-touches kbd {
+  margin-right: 2px;
+}
+.titre-tactile {
+  display: none;
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: #c0392b;
+}
+@media (pointer: coarse) and (hover: none) {
+  .titre-tactile {
+    display: block;
+  }
+}
+.titre-credits {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--encre-douce);
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------------ */
+/* Épilogue                                                            */
+/* ------------------------------------------------------------------ */
+
+#epilogue {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  background: #05060b;
+  opacity: 0;
+  transition: opacity 1.6s;
+}
+#epilogue[hidden] {
+  display: none;
+}
+#epilogue.visible {
+  opacity: 1;
+}
+/* Arrivée rapide des statistiques, au bout du zoom final */
+#epilogue.rapide {
+  transition: opacity 0.6s;
+}
+#epilogue.rapide.visible .epi-piste {
+  animation: epi-arrivee 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes epi-arrivee {
+  from {
+    transform: scale(1.08);
+    filter: blur(6px);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+.epi-piste {
+  position: relative;
+  flex: 1;
+}
+.epi-ecran {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 40px);
+  overflow-y: auto;
+  opacity: 0;
+  translate: 40px 0;
+  pointer-events: none;
+  transition: opacity 0.45s, translate 0.45s;
+}
+.epi-ecran.passe {
+  translate: -40px 0;
+}
+.epi-ecran.courant {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.epi-carte {
+  width: min(760px, 100%);
+  padding: clamp(22px, 3.5vw, 44px);
+  background: var(--papier);
+  border-radius: 14px;
+  box-shadow: 0 0 0 6px #fff;
+  cursor: auto;
+}
+.epi-surtitre {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #c0392b;
+}
+.epi-carte h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.epi-carte p {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+.epi-chiffre {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 4px 0 16px;
+}
+.epi-chiffre strong {
+  flex: none;
+  font-size: clamp(56px, 8vw, 92px);
+  line-height: 1;
+  font-weight: 700;
+  color: #c0392b;
+  white-space: nowrap;
+}
+.epi-chiffre span {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.epi-liste {
+  margin: -4px 0 14px;
+  padding-left: 22px;
+  font-size: 17px;
+}
+.epi-liste li {
+  margin-bottom: 4px;
+}
+.epi-chrono {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  border-left: 3px solid #e6dccb;
+}
+.epi-chrono li {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 0 6px 14px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.epi-chrono strong {
+  white-space: nowrap;
+  color: #c0392b;
+}
+.epi-carte blockquote {
+  margin: 4px 0 14px;
+  padding: 12px 16px;
+  border-left: 4px solid #c0392b;
+  background: #f4eee2;
+  font-size: 17px;
+  font-style: italic;
+}
+.epi-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #d7ccb8;
+  font-family: var(--police-app);
+  font-size: 13px;
+}
+.epi-sources span {
+  font-weight: 700;
+  color: var(--encre-douce);
+}
+.epi-sources a {
+  color: var(--bouc);
+  overflow-wrap: anywhere;
+}
+.epi-regle {
+  padding: 12px 14px;
+  background: #f1ebdd;
+  border-radius: 10px;
+}
+.epi-regle code {
+  font: 700 16px var(--police);
+  white-space: nowrap;
+}
+
+.epi-graphe {
+  margin: 0 0 16px;
+}
+.epi-graphe figcaption {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--encre-douce);
+}
+.epi-barres {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  height: 150px;
+}
+.epi-barre {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #eee6d6;
+}
+.epi-barre i {
+  display: block;
+}
+.epi-axe {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--encre-douce);
+}
+.epi-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.epi-legende i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.epi-final h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  color: var(--bouc);
+}
+.epi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* Dernier écran : « Et toi… » */
+.epi-ecran.epi-et-toi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+  cursor: default;
+}
+.epi-et-toi-texte {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(52px, 8vw, 108px) / 1 var(--police);
+  opacity: 0;
+}
+.epi-et-toi-suite {
+  max-width: 17em;
+  margin: -6px 0 10px;
+  color: #fff;
+  font: 600 clamp(26px, 3.4vw, 44px) / 1.2 var(--police);
+  text-wrap: balance;
+  opacity: 0;
+}
+.epi-et-toi .epi-actions,
+.epi-et-toi .epi-note {
+  opacity: 0;
+}
+.epi-et-toi.courant .epi-et-toi-texte {
+  animation: apparait 2.2s ease 0.4s forwards;
+}
+.epi-et-toi.courant .epi-et-toi-suite {
+  animation: apparait 2s ease 2.4s forwards;
+}
+.epi-et-toi.courant .epi-actions,
+.epi-et-toi.courant .epi-note {
+  animation: apparait 1s ease 5s forwards;
+}
+.epi-et-toi .bouton-lien {
+  color: #a9c1ff;
+}
+.epi-note {
+  max-width: 40em;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.epi-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 16px 22px;
+}
+.epi-nav button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.epi-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.epi-nav button[hidden] {
+  visibility: hidden;
+  display: inline-block;
+}
+.epi-points {
+  display: flex;
+  gap: 7px;
+}
+.epi-points i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+.epi-points i.on {
+  background: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Bouton son                                                          */
+/* ------------------------------------------------------------------ */
+
+#bouton-son {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(42, 33, 27, 0.75);
+  color: #fff;
+  cursor: pointer;
+}
+#bouton-son svg {
+  width: 22px;
+  height: 22px;
+}
+#bouton-son .haut-parleur {
+  fill: currentColor;
+}
+#bouton-son .barre,
+#bouton-son[aria-pressed='true'] .ondes {
+  display: none;
+}
+#bouton-son[aria-pressed='true'] .barre {
+  display: inline;
+}
+
+/* ------------------------------------------------------------------ */
+/* Petits écrans                                                       */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .jauge-precision {
+    display: none;
+  }
+  .actions button {
+    font-size: 11px;
+  }
+}
+@media (max-height: 640px) {
+  .jauge-precision {
+    display: none;
+  }
+}

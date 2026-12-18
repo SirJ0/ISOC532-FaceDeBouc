@@ -1,0 +1,129 @@
+{
+  "_note": "PNJ experts. Chacun fait baisser une jauge. Les répliques dépendent du niveau de la jauge, en part du seuil de fin : faible (< 35 %), moyenne (< 70 %), forte (≥ 70 %). Au-delà de 'seuilReplique' (part du seuil de fin), le personnage du joueur répond sèchement.",
+  "seuilReplique": 0.6,
+  "experts": [
+    {
+      "id": "medecin",
+      "nom": "Dr Inès Martel",
+      "metier": "médecin",
+      "jauge": "sciences",
+      "accessoire": "stethoscope",
+      "tenue": "#F4F4F0",
+      "pantalon": "#4D5B73",
+      "peau": "#C98E6B",
+      "cheveux": "#2B1E16",
+      "coiffure": "chignon",
+      "repliques": {
+        "faible": [
+          "Une tisane, pourquoi pas. Mais si ça dure, viens me voir, d'accord ?",
+          "Le bon réflexe : qui a écrit l'info, et sur quelle étude elle s'appuie ?",
+          "Un témoignage, ce n'est pas une preuve. Mille témoignages non plus."
+        ],
+        "moyenne": [
+          "Les scientifiques changent d'avis quand les preuves changent. C'est une force.",
+          "Celui qui te vend le remède miracle, il y gagne quoi, lui ?",
+          "Les vidéos « on vous cache tout » vivent de tes clics, pas de la vérité."
+        ],
+        "forte": [
+          "Je sais que tu ne me crois plus. Je suis là si tu changes d'avis.",
+          "Promets-moi juste de ne rien arrêter sans en parler à quelqu'un.",
+          "Ton fil t'a montré cent vidéos. Moi, je n'ai que cinq minutes."
+        ]
+      }
+    },
+    {
+      "id": "politologue",
+      "nom": "Malik Oudin",
+      "metier": "politologue",
+      "jauge": "politique",
+      "accessoire": "globe",
+      "tenue": "#5E6E8C",
+      "pantalon": "#2F3542",
+      "peau": "#8D5A3B",
+      "cheveux": "#151515",
+      "coiffure": "court",
+      "repliques": {
+        "faible": [
+          "Chaque camp a parfois raison sur certains points. C'est ça, la politique.",
+          "Un titre qui te met en colère est fait pour être partagé, pas pour informer.",
+          "Avant de partager, lis l'article en entier. Pas juste le titre."
+        ],
+        "moyenne": [
+          "« Eux contre nous », c'est simple. Le monde, lui, ne l'est pas.",
+          "En Ostrélie aussi, il y a des gens qui doutent, tu sais.",
+          "Tu remarques que ton fil ne te montre plus qu'un seul point de vue ?"
+        ],
+        "forte": [
+          "On peut ne pas être d'accord sans être ennemis.",
+          "Je ne te demande pas de changer d'avis. Juste d'écouter l'autre une fois.",
+          "La colère fait cliquer. C'est pour ça qu'on t'en montre autant."
+        ]
+      }
+    },
+    {
+      "id": "historienne",
+      "nom": "Anne Ferrand",
+      "metier": "historienne des religions",
+      "jauge": "religion",
+      "accessoire": "livre",
+      "tenue": "#7A8F6A",
+      "pantalon": "#4A4038",
+      "peau": "#F0C8A8",
+      "cheveux": "#B8B2AA",
+      "coiffure": "long",
+      "repliques": {
+        "faible": [
+          "Presque toutes les traditions parlent de patience et d'humilité.",
+          "Croire, c'est une liberté. Douter aussi.",
+          "Le silence du matin ? Une pratique très ancienne. Tu es en bonne compagnie."
+        ],
+        "moyenne": [
+          "Un groupe qui t'éloigne de tes proches, c'est un signal d'alerte.",
+          "Méfie-toi de ceux qui te disent de ne plus poser de questions.",
+          "La foi n'a pas besoin de mépriser ceux qui ne la partagent pas."
+        ],
+        "forte": [
+          "Ta famille t'aime, même si elle ne croit pas comme toi.",
+          "Les Veilleurs de l'Aube demandent tout. Qu'est-ce qu'ils te donnent, eux ?",
+          "Si un jour tu veux en parler, ma porte est ouverte."
+        ]
+      }
+    },
+    {
+      "id": "journaliste",
+      "nom": "Hugo Belval",
+      "metier": "journaliste fact-checkeur",
+      "jauge": "complotisme",
+      "accessoire": "loupe",
+      "tenue": "#C9643B",
+      "pantalon": "#3B4A5A",
+      "peau": "#E3B08A",
+      "cheveux": "#6B3E1F",
+      "coiffure": "boucles",
+      "repliques": {
+        "faible": [
+          "Une info, ça se vérifie : qui la publie, quand, et qui d'autre en parle ?",
+          "Le camion blanc devant la mairie ? Le marché de nuit. J'ai vérifié.",
+          "Les pigeons sont partis parce qu'on a arrêté de les nourrir. C'est tout."
+        ],
+        "moyenne": [
+          "« Coïncidence ? Je ne crois pas. » Ce n'est pas un argument, c'est un slogan.",
+          "Si tout le monde était dans le coup, quelqu'un aurait parlé, non ?",
+          "Le Cercle d'Orme n'apparaît dans aucune archive. J'ai cherché."
+        ],
+        "forte": [
+          "Je suis « payé », c'est ça ? Par qui, au juste ?",
+          "Plus une théorie explique tout, moins elle explique quelque chose.",
+          "Je serai encore là demain. Avec des sources."
+        ]
+      }
+    }
+  ],
+  "repliquesJoueur": [
+    "Mouais. C'est ce qu'ils veulent nous faire croire.",
+    "T'es payé pour dire ça ?",
+    "J'ai vu une vidéo qui dit le contraire.",
+    "Laisse tomber, tu ne peux pas comprendre.",
+    "Toi aussi, t'es dans le système."
+  ]
+}

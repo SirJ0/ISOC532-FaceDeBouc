@@ -1,0 +1,163 @@
+{
+  "_note": "Écrans de statistiques de l'épilogue, affichés dans l'ordre après la coupure au noir (le premier écran, bilan de la partie, est généré par le code). Texte volontairement court : un chiffre, une phrase, la source. Faits vérifiés en décembre 2026 : à remettre à jour avant chaque présentation (procédures DSA en cours). La problématique s'affiche au lancement du jeu.",
+  "problematique": "L'opacité de l'algorithme de Facebook conduit-elle à enfermer ses utilisateurs dans leurs opinions sans jamais avoir à en répondre ?",
+  "ecrans": [
+    {
+      "id": "facebook-files",
+      "surtitre": "2021 · Les « Facebook Files »",
+      "titre": "Facebook savait",
+      "texte": [
+        "Des milliers de documents internes, copiés par la lanceuse d'alerte Frances Haugen, révèlent ce que l'entreprise savait de ses algorithmes."
+      ],
+      "sources": [
+        {
+          "libelle": "NPR, « 4 key points from the Facebook whistleblower's testimony », 5 octobre 2021",
+          "url": "https://www.npr.org/2021/10/05/1043377310/facebook-whistleblower-frances-haugen-congress"
+        },
+        {
+          "libelle": "The Boston Globe, « Facebook whistleblower tells Congress that platform is hurting kids, weakening democracy », 5 octobre 2021",
+          "url": "https://www.bostonglobe.com/2021/10/05/business/facebook-whistleblower-tells-congress-that-platform-is-hurting-kids-weakening-democracy/"
+        }
+      ]
+    },
+    {
+      "id": "msi-2018",
+      "surtitre": "Facebook Files · 2018",
+      "titre": "Le fil se met à récompenser la colère",
+      "texte": [
+        "Pour favoriser commentaires et partages, le fil est revu. Ses propres data scientists constatent ensuite plus de contenus toxiques et clivants."
+      ],
+      "sources": [
+        {
+          "libelle": "The Wall Street Journal, « Facebook Tried to Make Its Platform a Healthier Place. It Got Angrier Instead. », 15 septembre 2021",
+          "url": "https://www.wsj.com/articles/facebook-algorithm-change-zuckerberg-11631654215"
+        }
+      ]
+    },
+    {
+      "id": "emoji",
+      "surtitre": "Facebook Files · la formule",
+      "titre": "Un « Grrr » valait cinq « J'aime »",
+      "chiffre": "×5",
+      "legende": "le poids d'une réaction emoji, colère comprise, face à un « J'aime » (2017).",
+      "texte": [
+        "Ramené à zéro fin 2020."
+      ],
+      "sources": [
+        {
+          "libelle": "The Washington Post, « Five points for anger, one for a 'like' », 26 octobre 2021",
+          "url": "https://www.washingtonpost.com/technology/2021/10/26/facebook-angry-emoji-algorithm/"
+        }
+      ]
+    },
+    {
+      "id": "groupes",
+      "surtitre": "Étude interne · 2016",
+      "titre": "Les recommandations font grossir les extrêmes",
+      "chiffre": "64 %",
+      "legende": "des adhésions à des groupes extrémistes venaient des recommandations de Facebook.",
+      "texte": [],
+      "sources": [
+        {
+          "libelle": "The Wall Street Journal, « Facebook Executives Shut Down Efforts to Make the Site Less Divisive », 26 mai 2020",
+          "url": "https://www.wsj.com/articles/facebook-knows-it-encourages-division-top-executives-nixed-solutions-11590507499"
+        }
+      ]
+    },
+    {
+      "id": "carol",
+      "surtitre": "Facebook Files · expérience « Carol »",
+      "titre": "Ce que tu viens de vivre, Facebook l'avait testé",
+      "chiffre": "2 jours",
+      "legende": "pour qu'un faux compte tout neuf se voie recommander des groupes complotistes QAnon (2019).",
+      "texte": [],
+      "sources": [
+        {
+          "libelle": "NBC News, « 'Carol's Journey': What Facebook knew about how it radicalized users », 22 octobre 2021",
+          "url": "https://www.nbcnews.com/tech/tech-news/facebook-knew-radicalized-users-rcna3581"
+        }
+      ]
+    },
+    {
+      "id": "nuance",
+      "surtitre": "Nuance · étude publiée dans Science, 2023",
+      "titre": "L'algorithme n'explique pas tout",
+      "texte": [
+        "Un fil chronologique pendant trois mois n'a pas réduit la polarisation. Mais sans accès aux données, personne ne peut le vérifier."
+      ],
+      "sources": [
+        {
+          "libelle": "Guess et al., « How do social media feed algorithms affect attitudes and behavior in an election campaign? », Science, 27 juillet 2023",
+          "url": "https://www.science.org/doi/10.1126/science.abp9364"
+        }
+      ]
+    },
+    {
+      "id": "dsa",
+      "surtitre": "Ce que l'Europe impose désormais",
+      "titre": "Le DSA oblige les plateformes à rendre des comptes",
+      "chiffre": "6 %",
+      "legende": "du chiffre d'affaires mondial : l'amende maximale du DSA.",
+      "texte": [
+        "Depuis 2023, les très grandes plateformes doivent évaluer les risques de leurs algorithmes, les expliquer et proposer un fil sans profilage."
+      ],
+      "sources": [
+        {
+          "libelle": "Conseil de l'UE, « Législation sur les services numériques »",
+          "url": "https://www.consilium.europa.eu/fr/policies/digital-services-act/"
+        },
+        {
+          "libelle": "Règlement (UE) 2022/2065, articles 27, 34, 35, 38 et 40",
+          "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R2065"
+        }
+      ]
+    },
+    {
+      "id": "dsa-meta",
+      "surtitre": "Le DSA face à Meta",
+      "titre": "Les comptes commencent à être demandés",
+      "chronologie": [
+        {
+          "date": "Oct. 2025",
+          "texte": "Accès des chercheurs aux données et signalements jugés insuffisants."
+        },
+        {
+          "date": "Juil. 2026",
+          "texte": "Conception addictive et recommandations très personnalisées."
+        },
+        {
+          "date": "Déc. 2026",
+          "texte": "Protection insuffisante contre les publicités frauduleuses."
+        }
+      ],
+      "texte": [
+        "Des constats seulement préliminaires : aucune amende pour Meta en décembre 2026."
+      ],
+      "sources": [
+        {
+          "libelle": "Commission européenne, constats préliminaires sur TikTok et Meta, 24 octobre 2025",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital"
+        },
+        {
+          "libelle": "Euronews, « La Commission européenne accuse Instagram et Facebook de favoriser des usages addictifs », 10 juillet 2026",
+          "url": "https://fr.euronews.com/next/2026/07/10/instagram-et-facebook-design-addictif-selon-la-commission"
+        },
+        {
+          "libelle": "Commission européenne, constats préliminaires sur les publicités frauduleuses, 3 décembre 2026",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and"
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "_note": "Dernier écran. « debut » s'affiche d'abord, puis « suite » en fondu. Autres formulations possibles dans « autres ».",
+    "debut": "Et toi…",
+    "suite": "quand as-tu vu, pour la dernière fois, un post qui te contredisait ?",
+    "autres": [
+      "sais-tu pourquoi ton fil te montre ce qu'il te montre ?",
+      "combien de temps as-tu passé sur ton fil aujourd'hui ?",
+      "ton dernier « J'aime », l'as-tu donné ou te l'a-t-on soufflé ?",
+      "qui choisit vraiment ce que tu lis chaque soir ?"
+    ]
+  }
+}
